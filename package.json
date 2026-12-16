@@ -1,0 +1,17 @@
+{
+  "name": "blackjack-trainer",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && cd apps/frontend && npm install && cd ../backend && npm install",
+    "dev": "npm --prefix apps/frontend run dev",
+    "api": "npm --prefix apps/backend run start:dev",
+    "build": "npm --prefix apps/frontend run build && npm --prefix apps/backend run build",
+    "test:unit": "tsx --tsconfig apps/frontend/tsconfig.json --test packages/shared/test/game.test.ts apps/frontend/test/practice.test.ts",
+    "test": "npm run test:unit && npm --prefix apps/backend test",
+    "test:ui": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "tsx": "^4.23.16"
+  }
+}

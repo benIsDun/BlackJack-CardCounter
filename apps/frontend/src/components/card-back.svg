@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+  <defs>
+    <pattern id="weave" width="32" height="32" x="4" y="12" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#dab975" stroke-width=".9">
+        <path d="M0 0L32 32M32 0L0 32M0 16L16 0L32 16L16 32Z" opacity=".72"/>
+        <path d="M0 8L8 0M24 0L32 8M32 24L24 32M8 32L0 24" opacity=".45"/>
+      </g>
+      <path d="M16 11L20 16L16 21L12 16Z" fill="#eacb89"/>
+    </pattern>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#d1a35a"/>
+      <stop offset=".5" stop-color="#ffdfa0"/>
+      <stop offset="1" stop-color="#c3904c"/>
+    </linearGradient>
+    <g id="trim" fill="none" stroke="#e7c185" stroke-width="1.6">
+      <path d="M17 47Q34 46 34 31T56 17M17 37Q27 39 27 28Q39 28 38 17"/>
+      <path d="M183 47Q166 46 166 31T144 17M183 37Q173 39 173 28Q161 28 162 17"/>
+      <path d="M63 17Q81 18 92 28L100 35L108 28Q119 18 137 17"/>
+      <path fill="#e7c185" d="M96 23L100 18L104 23L100 28Z"/>
+    </g>
+    <path id="spade" d="M100 109C92 120 72 131 72 145C72 162 89 166 97 154Q96 163 87 171H113Q104 163 103 154C111 166 128 162 128 145C128 131 108 120 100 109Z"/>
+  </defs>
+  <rect x="8" y="8" width="184" height="264" rx="9" fill="#122949"/>
+  <rect x="13" y="13" width="174" height="254" rx="6" fill="none" stroke="#e7c185" stroke-width="2"/>
+  <rect x="17" y="17" width="166" height="246" rx="4" fill="url(#weave)" stroke="#e7c185"/>
+  <use href="#trim"/>
+  <use href="#trim" transform="rotate(180 100 140)"/>
+  <g stroke="#efd095" fill="#122949">
+    <path stroke-width="2" d="M100 46Q119 88 158 109Q142 140 158 171Q119 192 100 234Q81 192 42 171Q58 140 42 109Q81 88 100 46Z"/>
+    <path d="M100 56Q121 96 152 111Q139 140 152 169Q121 184 100 224Q79 184 48 169Q61 140 48 111Q79 96 100 56Z"/>
+    <path d="M100 69L110 85L100 100L90 85ZM100 211L110 195L100 180L90 195Z"/>
+    <circle cx="100" cy="140" r="45" stroke-width="2.5"/>
+    <circle cx="100" cy="140" r="40" stroke-dasharray="1.5 3.5" stroke-width="3"/>
+    <circle cx="100" cy="140" r="36"/>
+  </g>
+  <use href="#spade" fill="url(#gold)"/>
+  <path fill="none" stroke="#122949" stroke-width="1.5" d="M100 119C96 125 79 135 79 145Q79 159 95 150M100 119C104 125 121 135 121 145Q121 159 105 150"/>
+  <path fill="#122949" d="M100 129L106 140L100 151L94 140Z"/>
+</svg>

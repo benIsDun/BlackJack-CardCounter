@@ -1,0 +1,46 @@
+stages: [test, build, deploy]
+
+default:
+  image: node:22-bookworm
+  cache:
+    paths:
+      - .npm/
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+test_game:
+  stage: test
+  script:
+    - npm ci
+    - npm --prefix apps/backend ci
+    - npm test
+
+test_ui:
+  stage: test
+  script:
+    - npm ci
+    - npm --prefix apps/frontend ci
+    - npx playwright install --with-deps chromium --only-shell
+    - npm run test:ui
+  artifacts:
+    when: on_failure
+    paths:
+      - test-results/
+    expire_in: 7 days
+
+build_frontend:
+  stage: build
+  script:
+    - npm --prefix apps/frontend ci
+    - npm --prefix apps/frontend run build
+  artifacts:
+    paths:
+      - apps/frontend/dist
+
+deploy_cloudflare:
+  stage: deploy
+  script:
+    - npx --yes wrangler@4 pages deploy apps/frontend/dist --project-name blackjack --branch "$CI_COMMIT_REF_NAME"
+  only:
+    - main

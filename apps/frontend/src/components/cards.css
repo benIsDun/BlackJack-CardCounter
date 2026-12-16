@@ -1,0 +1,10 @@
+.playing-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  border-radius: 7.5% / 5.36%;
+  background: linear-gradient(140deg, #fff, #fcfaf3);
+  box-shadow: inset 0 0 0 1px #17213420, 0 1px 2px #00162759, 0 4px 8px #00162733;
+  user-select: none;
+}
